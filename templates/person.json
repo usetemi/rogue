@@ -1,5 +1,5 @@
 {
-  "_about": "Template. Copy to <book>/people/<id>.json; the file name is the person's id. Give annual_gross or gross_monthly. A pay change is a new entry in comp_changes ({\"effective\": \"YYYY-MM-DD\", \"gross_monthly\": 0, \"source\": \"\"}), not an edit. state_withholding is for California (Form DE 4); leave it out for Texas.",
+  "_about": "Template. Copy to <book>/people/<id>.json; the file name is the person's id. Give annual_gross or gross_monthly. A pay change is a new entry in comp_changes ({\"effective\": \"YYYY-MM-DD\", \"gross_monthly\": 0, \"source\": \"\"}), not an edit. state_withholding is for California (Form DE 4; filing_status is single, married or head_of_household); leave it out for Texas. status may be contractor or unpaid_leave to keep someone off payroll; otherwise start_date and end_date decide. If a previous provider already paid this person in the year, add opening_balances: {\"2027\": {\"gross\": 0, \"federal_income_tax\": 0, \"social_security_employee\": 0, \"medicare_employee\": 0, \"state_income_tax\": 0, \"state_disability\": 0, \"net_pay\": 0}} so wage caps, stub year-to-date figures and the annual report are right.",
   "employer": "EMPLOYER_KEY",
   "name": "",
   "title": "",

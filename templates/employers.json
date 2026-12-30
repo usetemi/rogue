@@ -1,5 +1,5 @@
 {
-  "_about": "Template. Copy to <book>/employers.json and fill in. One block per employer; the block's name is the employer key.",
+  "_about": "Template. Copy to <book>/employers.json and fill in. One block per employer; the block's name is the employer key. Unemployment rates are keyed by year because the state sends a new rate each January; a run for a year with no rate entered is only an estimate and cannot be committed. Semi-monthly pay is the 15th and the last day; monthly pay takes one pay day, a number or \"last\". federal_deposit_schedule is monthly or semiweekly.",
   "EMPLOYER_KEY": {
     "aliases": [],
     "label": "",
@@ -15,8 +15,8 @@
     },
     "federal_deposit_schedule": "monthly",
     "states": {
-      "TX": {"account": "", "sui_rate": 0},
-      "CA": {"account": "", "sui_rate": 0, "ett_rate": 0}
+      "TX": {"account": "", "sui_rate": {"2027": 0}},
+      "CA": {"account": "", "sui_rate": {"2027": 0}, "ett_rate": {"2027": 0}}
     },
     "sick_leave_note": ""
   }

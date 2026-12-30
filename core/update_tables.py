@@ -4,18 +4,19 @@
     bin/rogue update-tables --year 2028            look up, check, show what would be written
     bin/rogue update-tables --year 2028 --write    same, then write the file
     bin/rogue update-tables --year 2027 --from-dir DIR   parse files already downloaded
-    bin/rogue update-tables --year 2028 --federal-source irs   force the IRS route (a cross-check
-                                                   when the file was built from Tax-Calculator)
+    bin/rogue update-tables --year 2028 --federal-source taxcalc   look ahead before the IRS publishes;
+                                                   prints, never writes
 
 Where each figure comes from (nothing about the employer is sent; the requests are plain downloads):
-    Federal, first choice   Tax-Calculator's parameter file, when it marks the year as known: income tax brackets,
-                            standard deduction, Social Security wage base. The withholding schedules follow from
-                            them (threshold = bracket top + standard deduction - Worksheet 1A line 1g).
-                            Checked: for 2026 this reproduces all six IRS schedules and the wage base exactly.
-    Federal, fallback       IRS Publication 15-T (Worksheet 1A, the annual percentage-method tables) and
-                            Publication 15 (Social Security wage base). Used when Tax-Calculator only has
-                            projections for the year, which was the case for 2027 through at least Dec 29, 2026.
-    California, always      EDD DE 44 Method B (https://edd.ca.gov/siteassets/files/pdf_pub_ctr/<yy>methb.pdf) and
+    Federal                 IRS Publication 15-T (Worksheet 1A, the annual percentage-method tables) and
+                            Publication 15 (Social Security wage base). These are what payroll must follow.
+    Federal, cross-check    Tax-Calculator's parameter file, when it marks the year as known: its income tax
+                            brackets, standard deduction and wage base imply the same schedules (threshold =
+                            bracket top + standard deduction - Worksheet 1A line 1g). A difference is reported,
+                            never applied. The two agreed exactly for 2026. They did not for 2025: the standard
+                            deduction was raised mid-year and the IRS left its withholding tables alone, so
+                            Tax-Calculator is never the source of a written file.
+    California              EDD DE 44 Method B (https://edd.ca.gov/siteassets/files/pdf_pub_ctr/<yy>methb.pdf) and
                             the EDD rates page. Tax-Calculator has nothing for any state.
 
 No figure is typed in. A parse is refused unless the documents are for the requested year and the tables pass
@@ -187,7 +188,7 @@ def parse_ss_wage_base(p15: str, year: int) -> Decimal:
     return money(m.group(1))
 
 
-# ---------------------------------------------------------------- federal, first choice: Tax-Calculator
+# ---------------------------------------------------------------- federal cross-check: Tax-Calculator
 
 TAXCALC_RAW = "https://raw.githubusercontent.com/PSLmodels/Tax-Calculator/master/taxcalc/"
 TAXCALC_STATUS = {"single": "single", "married_filing_jointly": "mjoint", "head_of_household": "headhh"}
@@ -267,7 +268,7 @@ def federal_from_taxcalc(year: int, taxcalc_dir: str | None, line_1g: dict) -> t
     if got is None:
         print(f"Tax-Calculator: marks {year} as known but lacks an explicit {year} value for some figure; not used.")
     else:
-        print(f"Tax-Calculator: has {year}. Federal figures taken from it.")
+        print(f"Tax-Calculator: has final {year} figures.")
     return got
 
 
@@ -354,12 +355,14 @@ def parse_california(text: str, year: int) -> dict:
     # EDD's own worked examples that use the annual tables (E: semi-monthly, F: monthly), recomputed.
     words = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10}
     flat = re.sub(r"\s+", " ", text)
-    checked = 0
+    matched = 0
     for letter in ("E", "F"):
         m = re.search(r"Example %s: .{0,80}? married, and claiming (\w+) allowances.{0,400}?Annualized wages.{0,40}?\((\d+) [x×] \$([\d,]+)\)"
                       r".{0,900}?Divide by number of payroll periods in year \(\d+\)\.\s*=?\s*\$\s*([\d.]+)" % letter, flat)
         if not m:
-            notes.append(f"California example {letter}: wording changed, not checked")
+            # These two examples are the only check on Tables 3 and 4, so a file is never written without them.
+            problems.append(f"California example {letter} could not be found (EDD's wording changed); "
+                            f"the standard deduction and exemption allowance are unchecked")
             continue
         allowances, periods, gross, published = words[m.group(1).lower()], int(m.group(2)), D(m.group(3).replace(",", "")), D(m.group(4))
         col = "married_2plus" if allowances >= 2 else "married_0_1"
@@ -367,10 +370,11 @@ def parse_california(text: str, year: int) -> dict:
         row = next(r for r in out["rate_tables_annual"]["married"] if r["not_over"] is None or taxable <= r["not_over"])
         tax = cents(row["rate"] * (taxable - row["over"])) + row["plus"] - allowances * out["exemption_allowance_annual_per_allowance"]
         got = cents(tax / periods)
-        checked += 1
         if got != published:
             problems.append(f"California example {letter}: computed {got}, publication says {published}")
-    notes.append(f"California: {checked} of EDD's worked examples recomputed and matched" if checked else "California: no worked example could be checked")
+        else:
+            matched += 1
+    notes.append(f"California: {matched} of 2 of EDD's worked examples recomputed and matched")
     return out
 
 
@@ -438,7 +442,7 @@ def build(year: int, folder: Path, taxcalc: tuple[dict, Decimal] | None = None) 
         "sources": federal_sources + [
             f"EDD California Withholding Schedules for {year}, Method B ({src[f'{year % 100:02d}methb.pdf']})",
             f"EDD Rates and Withholding page ({src['edd_rates.html']})",
-            "Built by scripts/payroll/update_tables.py; every table checked by its own arithmetic. Not looked up: FUTA (6.0% less the 5.4% state credit on $7,000, unchanged for decades) and the Texas wage base ($9,000 by statute), carried forward.",
+            "Built by core/update_tables.py; every table checked by its own arithmetic. Not looked up: FUTA (6.0% less the 5.4% state credit on $7,000, unchanged for decades) and the Texas wage base ($9,000 by statute), carried forward.",
         ],
         "fica": {
             "social_security": {"employee_rate": 0.062, "employer_rate": 0.062, "wage_base": ss_base},
@@ -473,6 +477,31 @@ def build(year: int, folder: Path, taxcalc: tuple[dict, Decimal] | None = None) 
     return jsonable(doc)
 
 
+def cross_check_taxcalc(year: int, taxcalc_dir: str | None, doc: dict):
+    """Compare the IRS-built federal figures with Tax-Calculator's, when it has the year. A difference is reported,
+    never applied: payroll follows the published withholding tables."""
+    try:
+        other = federal_from_taxcalc(year, taxcalc_dir, carried_line_1g(year))
+    except SystemExit:
+        raise
+    except Exception as e:  # no network, or the project moved its files; the IRS build stands on its own checks
+        notes.append(f"Tax-Calculator cross-check skipped ({e})")
+        return
+    if other is None:
+        notes.append("Tax-Calculator cross-check skipped: it does not have final figures for this year yet")
+        return
+    fed, ss_base = other
+    theirs = jsonable({"brackets": fed["standard"], "brackets_step2": fed["step2"], "wage_base": ss_base})
+    ours = {"brackets": doc["federal_withholding"]["brackets"], "brackets_step2": doc["federal_withholding"]["brackets_step2"],
+            "wage_base": doc["fica"]["social_security"]["wage_base"]}
+    diffs = [d.replace("new", "Tax-Calculator").replace("existing", "IRS") for d in differences(theirs, ours)]
+    if not diffs:
+        notes.append("Tax-Calculator cross-check: its brackets, standard deduction and wage base give the same schedules")
+        return
+    notes.append(f"Tax-Calculator cross-check: {len(diffs)} figure(s) differ from the IRS publication, which is what is used. "
+                 f"Expected in a year with a mid-year law change; otherwise read both sources. First: {diffs[0]}")
+
+
 def differences(a, b, path=""):
     if isinstance(a, dict) and isinstance(b, dict):
         for k in sorted(set(a) | set(b)):
@@ -494,22 +523,27 @@ def main():
     p.add_argument("--year", type=int, required=True)
     p.add_argument("--from-dir", help="folder with the already-downloaded publications (and their pdftotext .txt files)")
     p.add_argument("--write", action="store_true", help="write the tables file (never overwrites one that differs)")
-    p.add_argument("--federal-source", choices=("auto", "taxcalc", "irs"), default="auto",
-                   help="auto: Tax-Calculator when it has the year, else the IRS publications (default)")
+    p.add_argument("--federal-source", choices=("irs", "taxcalc"), default="irs",
+                   help="irs (default): the IRS publications, cross-checked against Tax-Calculator. "
+                        "taxcalc: a look ahead from Tax-Calculator alone; never written")
     p.add_argument("--taxcalc-dir", help="read policy.py and policy_current_law.json from this folder instead of the web")
     args = p.parse_args()
     taxcalc = None
-    if args.federal_source != "irs":
+    if args.federal_source == "taxcalc":
+        if args.write:
+            sys.exit("update-tables: a tables file is only written from the IRS publication. The Tax-Calculator route "
+                     "is a look ahead: in a year with a mid-year law change its figures differ from the published "
+                     "withholding tables (2025 did).")
         taxcalc = federal_from_taxcalc(args.year, args.taxcalc_dir, carried_line_1g(args.year))
-        if taxcalc is None and args.federal_source == "taxcalc":
-            sys.exit(f"update-tables: Tax-Calculator cannot supply {args.year}. Use --federal-source irs (or auto).")
         if taxcalc is None:
-            print("Falling back to the IRS publications for the federal figures.")
+            sys.exit(f"update-tables: Tax-Calculator cannot supply {args.year}.")
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(args.from_dir) if args.from_dir else Path(tmp)
         if not args.from_dir:
             fetch_all(args.year, folder, irs=taxcalc is None)
         doc = build(args.year, folder, taxcalc)
+    if taxcalc is None:
+        cross_check_taxcalc(args.year, args.taxcalc_dir, doc)
     for n in notes:
         print("  check:", n)
     if problems:

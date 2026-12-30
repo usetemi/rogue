@@ -61,6 +61,26 @@ bin/rogue update-tables --year 2028                        build next year's tab
 
 A committed run is never overwritten. Identity numbers are never stored in the book; a stub prints the last four digits from the secrets file. Employee bank details are never stored at all.
 
+### It refuses rather than guesses
+
+- **Off-cycle run:** `--period A..B` needs `--only ID` and `--gross ID=AMOUNT` for each person in it. Nobody is included by default.
+- **Someone starts or leaves inside a period:** the run stops and asks for `--gross ID=AMOUNT` for the days worked. (`plan` prorates by calendar days, as a sketch.)
+- **Ids are exact:** `--gross`, `--adjust` and `--only` must name a person in the run.
+- **No W-4 or no state on file:** the run stops. People are left off payroll only by `status` or by their dates.
+- **Unemployment rates are keyed by year.** A run for a year with no rate entered is an estimate and cannot be committed.
+- **Run order:** a run dated before one already committed is refused, since it would leave the later run's year-to-date figures wrong.
+- **Schedules it does not implement** (other pay days, other deposit schedules, California deposits for a semiweekly federal depositor) are errors, not approximations.
+
+### Deposits and the to-do file
+
+Federal deposits follow `federal_deposit_schedule` (monthly or semiweekly, with the $100,000 next-day rule). California withholding is due by the 15th of the next month once $350 of income tax has built up, otherwise with the quarter. Each deposit has one to-do line that carries what is still owed: tick it when paid, and a later run in the same month or quarter adds a new line for the difference.
+
+A commit writes the pay stubs and to-do lines first and the run file last. If anything fails, no run was recorded and the same command can be run again.
+
+### Switching from another provider mid-year
+
+Put what the previous provider already paid each person in `opening_balances` in their file (see `templates/person.json`). It counts toward wage caps, stub year-to-date figures and the annual report.
+
 ## Method
 
 - Federal income tax: IRS Publication 15-T, Worksheet 1A (percentage method for automated payroll systems).
@@ -70,7 +90,9 @@ A committed run is never overwritten. Identity numbers are never stored in the b
 
 ### Tax tables
 
-`update-tables` types in no figure. Federal brackets, the standard deduction and the Social Security wage base come from [Tax-Calculator](https://taxcalc.pslmodels.org/) when its parameter file marks the year as known, otherwise from the IRS publications. California always comes from EDD. The build refuses to write unless the documents are for the requested year and the tables pass their own arithmetic, including EDD's worked examples.
+`update-tables` types in no figure. Federal schedules and the Social Security wage base come from IRS Publications 15-T and 15; California comes from EDD. The build refuses to write unless the documents are for the requested year and the tables pass their own arithmetic, including both of EDD's worked examples.
+
+[Tax-Calculator](https://taxcalc.pslmodels.org/) is used as a cross-check: when it has final figures for the year, its brackets and standard deduction should imply the same schedules, and any difference is reported. It is never the source of a written file. In a year with a mid-year law change (2025 was one) its figures differ from the published withholding tables, and payroll follows the published tables. `--federal-source taxcalc` gives a look ahead before the IRS publishes.
 
 Each employer's own unemployment rates are on its state rate notices and belong in `employers.json`.
 
