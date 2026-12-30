@@ -1,0 +1,226 @@
+{
+  "tax_year": 2026,
+  "last_verified": "2026-04-20",
+  "sources": [
+    "IRS Publication 15 (2026)",
+    "IRS Publication 15-T (2026)",
+    "IRS Publication 509 (2026)",
+    "TWC.texas.gov",
+    "EDD.ca.gov rates and withholding (CA block, verified 2026-07-09)"
+  ],
+
+  "fica": {
+    "social_security": {
+      "employee_rate": 0.062,
+      "employer_rate": 0.062,
+      "wage_base": 184500
+    },
+    "medicare": {
+      "employee_rate": 0.0145,
+      "employer_rate": 0.0145,
+      "wage_base": null,
+      "additional_medicare": {
+        "rate": 0.009,
+        "threshold": 200000,
+        "employer_match": false
+      }
+    }
+  },
+
+  "futa": {
+    "gross_rate": 0.06,
+    "state_credit": 0.054,
+    "effective_rate": 0.006,
+    "wage_base": 7000,
+    "paid_by": "employer",
+    "deposit_threshold": 500,
+    "texas_credit_reduction": false
+  },
+
+  "texas_unemployment": {
+    "new_employer_rate": 0.027,
+    "wage_base": 9000,
+    "paid_by": "employer",
+    "rate_range": [0.0025, 0.0625],
+    "portal": "https://uts.twc.state.tx.us"
+  },
+
+  "california": {
+    "verified": "2026-07-09",
+    "source": "EDD rates page (edd.ca.gov/en/payroll_taxes/rates_and_withholding/)",
+    "sdi": {
+      "employee_rate": 0.013,
+      "wage_base": null,
+      "note": "1.3% for 2026 (was 1.2% in 2025). No wage cap since 2024."
+    },
+    "sui": {
+      "new_employer_rate": 0.034,
+      "wage_base": 7000,
+      "paid_by": "employer"
+    },
+    "ett": {
+      "rate": 0.001,
+      "wage_base": 7000,
+      "paid_by": "employer"
+    },
+    "pit": {
+      "method": "Method B annualized, per DE 44"
+    },
+    "method_b": {
+      "source": "EDD, California Withholding Schedules for 2026, Method B (https://edd.ca.gov/siteassets/files/pdf_pub_ctr/26methb.pdf), read 2026-12-29. Annual tables only: the publication allows annualizing wages and prorating the tax (Examples E and F).",
+      "columns": "single = Single, dual income married, or married with multiple employers; married_0_1 = Married with 0 or 1 allowances; married_2plus = Married with 2 or more allowances; head_of_household = Unmarried head of household",
+      "low_income_exemption_annual": { "single": 18896, "married_0_1": 18896, "married_2plus": 37791, "head_of_household": 37791 },
+      "estimated_deduction_annual_per_allowance": 1000,
+      "standard_deduction_annual": { "single": 5706, "married_0_1": 5706, "married_2plus": 11412, "head_of_household": 11412 },
+      "exemption_allowance_annual_per_allowance": 168.30,
+      "rate_tables_annual": {
+        "single": [
+          { "over": 0, "not_over": 11079, "rate": 0.011, "plus": 0.00 },
+          { "over": 11079, "not_over": 26264, "rate": 0.022, "plus": 121.87 },
+          { "over": 26264, "not_over": 41452, "rate": 0.044, "plus": 455.94 },
+          { "over": 41452, "not_over": 57542, "rate": 0.066, "plus": 1124.21 },
+          { "over": 57542, "not_over": 72724, "rate": 0.088, "plus": 2186.15 },
+          { "over": 72724, "not_over": 371479, "rate": 0.1023, "plus": 3522.17 },
+          { "over": 371479, "not_over": 445771, "rate": 0.1133, "plus": 34084.81 },
+          { "over": 445771, "not_over": 742953, "rate": 0.1243, "plus": 42502.09 },
+          { "over": 742953, "not_over": 1000000, "rate": 0.1353, "plus": 79441.81 },
+          { "over": 1000000, "not_over": null, "rate": 0.1463, "plus": 114220.27 }
+        ],
+        "married": [
+          { "over": 0, "not_over": 22158, "rate": 0.011, "plus": 0.00 },
+          { "over": 22158, "not_over": 52528, "rate": 0.022, "plus": 243.74 },
+          { "over": 52528, "not_over": 82904, "rate": 0.044, "plus": 911.88 },
+          { "over": 82904, "not_over": 115084, "rate": 0.066, "plus": 2248.42 },
+          { "over": 115084, "not_over": 145448, "rate": 0.088, "plus": 4372.30 },
+          { "over": 145448, "not_over": 742958, "rate": 0.1023, "plus": 7044.33 },
+          { "over": 742958, "not_over": 891542, "rate": 0.1133, "plus": 68169.60 },
+          { "over": 891542, "not_over": 1000000, "rate": 0.1243, "plus": 85004.17 },
+          { "over": 1000000, "not_over": 1485906, "rate": 0.1353, "plus": 98485.50 },
+          { "over": 1485906, "not_over": null, "rate": 0.1463, "plus": 164228.58 }
+        ],
+        "head_of_household": [
+          { "over": 0, "not_over": 22173, "rate": 0.011, "plus": 0.00 },
+          { "over": 22173, "not_over": 52530, "rate": 0.022, "plus": 243.90 },
+          { "over": 52530, "not_over": 67716, "rate": 0.044, "plus": 911.75 },
+          { "over": 67716, "not_over": 83805, "rate": 0.066, "plus": 1579.93 },
+          { "over": 83805, "not_over": 98990, "rate": 0.088, "plus": 2641.80 },
+          { "over": 98990, "not_over": 505208, "rate": 0.1023, "plus": 3978.08 },
+          { "over": 505208, "not_over": 606251, "rate": 0.1133, "plus": 45534.18 },
+          { "over": 606251, "not_over": 1000000, "rate": 0.1243, "plus": 56982.35 },
+          { "over": 1000000, "not_over": 1010417, "rate": 0.1353, "plus": 105925.35 },
+          { "over": 1010417, "not_over": null, "rate": 0.1463, "plus": 107334.77 }
+        ]
+      }
+    },
+    "portal": "https://myedd.edd.ca.gov (e-Services for Business)"
+  },
+
+  "federal_withholding": {
+    "method": "percentage",
+    "standard_deduction": {
+      "single": { "normal": 8600, "step2_checked": 8050 },
+      "married_filing_jointly": { "normal": 12900, "step2_checked": 16100 },
+      "head_of_household": { "normal": 8600, "step2_checked": 12075 }
+    },
+    "standard_deduction_note": "`normal` is Worksheet 1A line 1g when the W-4 Step 2 box is not checked: $12,900 married filing jointly, $8,600 otherwise. The `step2_checked` values are unused: with the box checked line 1g is zero and a separate schedule applies, which this 2026 file does not carry.",
+    "brackets": {
+      "single": [
+        { "over": 0, "not_over": 7500, "base_tax": 0, "rate": 0.00, "on_amount_over": 0 },
+        { "over": 7500, "not_over": 19900, "base_tax": 0, "rate": 0.10, "on_amount_over": 7500 },
+        { "over": 19900, "not_over": 57900, "base_tax": 1240, "rate": 0.12, "on_amount_over": 19900 },
+        { "over": 57900, "not_over": 113200, "base_tax": 5800, "rate": 0.22, "on_amount_over": 57900 },
+        { "over": 113200, "not_over": 209275, "base_tax": 17966, "rate": 0.24, "on_amount_over": 113200 },
+        { "over": 209275, "not_over": 263725, "base_tax": 41024, "rate": 0.32, "on_amount_over": 209275 },
+        { "over": 263725, "not_over": 648100, "base_tax": 58448, "rate": 0.35, "on_amount_over": 263725 },
+        { "over": 648100, "not_over": null, "base_tax": 192979.25, "rate": 0.37, "on_amount_over": 648100 }
+      ],
+      "married_filing_jointly": [
+        { "over": 0, "not_over": 19300, "base_tax": 0, "rate": 0.00, "on_amount_over": 0 },
+        { "over": 19300, "not_over": 44100, "base_tax": 0, "rate": 0.10, "on_amount_over": 19300 },
+        { "over": 44100, "not_over": 120100, "base_tax": 2480, "rate": 0.12, "on_amount_over": 44100 },
+        { "over": 120100, "not_over": 230700, "base_tax": 11600, "rate": 0.22, "on_amount_over": 120100 },
+        { "over": 230700, "not_over": 422850, "base_tax": 35932, "rate": 0.24, "on_amount_over": 230700 },
+        { "over": 422850, "not_over": 531750, "base_tax": 82048, "rate": 0.32, "on_amount_over": 422850 },
+        { "over": 531750, "not_over": 788000, "base_tax": 116896, "rate": 0.35, "on_amount_over": 531750 },
+        { "over": 788000, "not_over": null, "base_tax": 206583.50, "rate": 0.37, "on_amount_over": 788000 }
+      ],
+      "head_of_household": [
+        { "over": 0, "not_over": 15550, "base_tax": 0, "rate": 0.00, "on_amount_over": 0 },
+        { "over": 15550, "not_over": 33250, "base_tax": 0, "rate": 0.10, "on_amount_over": 15550 },
+        { "over": 33250, "not_over": 83000, "base_tax": 1770, "rate": 0.12, "on_amount_over": 33250 },
+        { "over": 83000, "not_over": 121250, "base_tax": 7740, "rate": 0.22, "on_amount_over": 83000 },
+        { "over": 121250, "not_over": 217300, "base_tax": 16155, "rate": 0.24, "on_amount_over": 121250 },
+        { "over": 217300, "not_over": 271750, "base_tax": 39207, "rate": 0.32, "on_amount_over": 217300 },
+        { "over": 271750, "not_over": 656150, "base_tax": 56631, "rate": 0.35, "on_amount_over": 271750 },
+        { "over": 656150, "not_over": null, "base_tax": 191171, "rate": 0.37, "on_amount_over": 656150 }
+      ]
+    }
+  },
+
+  "deposit_schedule": {
+    "determination": "lookback_period",
+    "lookback_threshold": 50000,
+    "new_employer_default": "monthly",
+    "monthly_rule": "15th of following month",
+    "next_day_threshold": 100000
+  },
+
+  "penalties": {
+    "late_deposit": [
+      { "days_late": "1-5", "rate": 0.02 },
+      { "days_late": "6-15", "rate": 0.05 },
+      { "days_late": "16+", "rate": 0.10 },
+      { "days_late": "10+ after IRS notice", "rate": 0.15 }
+    ],
+    "texas_new_hire_failure": 25,
+    "texas_new_hire_conspiracy": 500
+  },
+
+  "filing_calendar": {
+    "form_941": {
+      "frequency": "quarterly",
+      "due_dates": ["04-30", "07-31", "10-31", "01-31"],
+      "quarters": ["Q1 Jan-Mar", "Q2 Apr-Jun", "Q3 Jul-Sep", "Q4 Oct-Dec"],
+      "notes": "If all deposits timely, may file by 10th of 2nd month after quarter end"
+    },
+    "form_940": {
+      "frequency": "annual",
+      "due_date": "01-31",
+      "extended_due_date": "02-10",
+      "extension_condition": "all FUTA deposits timely"
+    },
+    "w2_w3": {
+      "frequency": "annual",
+      "due_to_employee": "01-31",
+      "due_to_ssa": "01-31",
+      "portal": "https://www.ssa.gov/bso/bsowelcome.htm"
+    },
+    "twc_quarterly": {
+      "frequency": "quarterly",
+      "due_dates": ["04-30", "07-31", "10-31", "01-31"],
+      "portal": "https://uts.twc.state.tx.us"
+    },
+    "texas_new_hire": {
+      "frequency": "one-time per hire",
+      "deadline_days": 20,
+      "portal": "https://employer.oag.texas.gov"
+    }
+  },
+
+  "pay_stub_requirements_texas": [
+    "employee_name",
+    "employer_name_and_address",
+    "pay_rate",
+    "hours_worked_and_dates",
+    "gross_pay",
+    "itemized_deductions_with_purpose",
+    "net_pay"
+  ],
+
+  "record_retention_years": {
+    "employment_tax_records": 4,
+    "payroll_records_dol": 3,
+    "wage_computation_records": 2,
+    "practical_minimum": 4
+  }
+}

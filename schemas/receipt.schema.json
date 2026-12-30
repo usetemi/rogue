@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rogue/receipt.schema.json",
+  "title": "Receipt",
+  "description": "Proof that an instruction was carried out. An obligation closes only with one of these. See docs/03_instructions.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["instruction_id", "confirmation", "submitted_at", "evidence", "recorded_by"],
+  "properties": {
+    "instruction_id": {"type": "string"},
+    "confirmation": {"type": "string", "description": "The far side's number, exactly as shown."},
+    "submitted_at": {"type": "string", "format": "date-time"},
+    "settles_on": {"type": "string", "format": "date"},
+    "amount": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]{2}$",
+      "description": "As the far side reports it. Must equal the instruction's amount."
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Paths inside the book: confirmation page or PDF, acceptance notice, the upload file as sent.",
+      "items": {"type": "string"}
+    },
+    "acceptance": {
+      "type": "object",
+      "description": "For returns: what the agency said after processing.",
+      "additionalProperties": false,
+      "properties": {
+        "status": {"enum": ["accepted", "rejected", "pending"]},
+        "at": {"type": "string", "format": "date-time"},
+        "reference": {"type": "string"},
+        "reason": {"type": "string"}
+      }
+    },
+    "bank_match": {
+      "type": "object",
+      "description": "Filled at reconciliation.",
+      "additionalProperties": false,
+      "required": ["date", "amount", "description"],
+      "properties": {
+        "date": {"type": "string", "format": "date"},
+        "amount": {"type": "string", "pattern": "^[0-9]+\\.[0-9]{2}$"},
+        "description": {"type": "string"},
+        "transaction_id": {"type": "string"},
+        "account_last4": {"type": "string", "pattern": "^[0-9]{4}$"}
+      }
+    },
+    "recorded_by": {"type": "string", "description": "Adapter name, or the person in guide mode."}
+  }
+}

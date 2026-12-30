@@ -1,0 +1,23 @@
+{
+  "_about": "Template. Copy to <book>/employers.json and fill in. One block per employer; the block's name is the employer key.",
+  "EMPLOYER_KEY": {
+    "aliases": [],
+    "label": "",
+    "name": "",
+    "ein": "",
+    "address": "",
+    "paid_from": "",
+    "pay_schedule": {
+      "frequency": "semi-monthly",
+      "periods_per_year": 24,
+      "pay_days": [15, "last"],
+      "if_not_business_day": "previous"
+    },
+    "federal_deposit_schedule": "monthly",
+    "states": {
+      "TX": {"account": "", "sui_rate": 0},
+      "CA": {"account": "", "sui_rate": 0, "ett_rate": 0}
+    },
+    "sick_leave_note": ""
+  }
+}

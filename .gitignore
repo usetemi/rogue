@@ -1,0 +1,10 @@
+# The book is a company's private payroll data: pay, tax IDs, runs, stubs. Never committed.
+/book/
+# Machine-local settings (paths to the book and the secrets file).
+/local/
+# Anything that looks like a secrets file.
+.secrets
+.env
+*.env
+__pycache__/
+*.pyc

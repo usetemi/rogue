@@ -1,0 +1,641 @@
+{
+  "tax_year": 2027,
+  "last_verified": "2026-12-29",
+  "sources": [
+    "IRS Publication 15-T (2027), final edition dated Dec 2, 2026: Worksheet 1A and the percentage method tables for automated payroll systems (https://www.irs.gov/pub/irs-pdf/p15t.pdf)",
+    "IRS Publication 15 (2027), dated Dec 8, 2026: Social Security wage base, Medicare, FUTA, deposit rules (https://www.irs.gov/pub/irs-pdf/p15.pdf)",
+    "SSA contribution and benefit base page, updated Oct 14, 2026 (https://www.ssa.gov/oact/cola/cbb.html)",
+    "EDD Rates and Withholding page, modified 2026-11-19 (https://edd.ca.gov/en/payroll_taxes/rates_and_withholding/)",
+    "EDD California Withholding Schedules for 2027, Method B (https://edd.ca.gov/siteassets/files/pdf_pub_ctr/27methb.pdf)",
+    "TWC unemployment tax pages (wage base $9,000 by statute; 2027 rates not yet posted on 2026-12-29)",
+    "Built by script from tables parsed out of the official PDFs on 2026-12-29; the IRS draft and final tables were identical and EDD's six worked examples reproduce to the cent."
+  ],
+  "fica": {
+    "social_security": {
+      "employee_rate": 0.062,
+      "employer_rate": 0.062,
+      "wage_base": 192300
+    },
+    "medicare": {
+      "employee_rate": 0.0145,
+      "employer_rate": 0.0145,
+      "wage_base": null,
+      "additional_medicare": {
+        "rate": 0.009,
+        "threshold": 200000,
+        "employer_match": false
+      }
+    }
+  },
+  "futa": {
+    "gross_rate": 0.06,
+    "state_credit": 0.054,
+    "effective_rate": 0.006,
+    "wage_base": 7000,
+    "paid_by": "employer",
+    "deposit_threshold": 500,
+    "credit_reduction_note": "California was a credit reduction state for 2026 at 1.5% (paid with the 2026 Form 940). The 2027 list is set by the Department of Labor around Nov 10, 2027."
+  },
+  "texas_unemployment": {
+    "wage_base": 9000,
+    "paid_by": "employer",
+    "note": "Wage base is statutory. The employer's own 2027 rate is on its TWC rate notice and belongs in employers.json; TWC had not posted 2027 rates on 2026-12-29 (2026 entry rate was 2.70%)."
+  },
+  "california": {
+    "sdi": {
+      "employee_rate": 0.014,
+      "wage_base": null,
+      "note": "1.4% for 2027 (1.3% in 2026). No wage cap."
+    },
+    "sui": {
+      "new_employer_rate": 0.034,
+      "wage_base": 7000,
+      "paid_by": "employer"
+    },
+    "ett": {
+      "rate": 0.001,
+      "wage_base": 7000,
+      "paid_by": "employer"
+    },
+    "method_b": {
+      "source": "EDD, California Withholding Schedules for 2027, Method B. Annual tables only: wages are annualized and the tax prorated, as the publication's Examples E and F allow.",
+      "columns": "single = Single, dual income married, or married with multiple employers; married_0_1 = Married with 0 or 1 allowances; married_2plus = Married with 2 or more allowances; head_of_household = Unmarried head of household",
+      "low_income_exemption_annual": {
+        "single": 19528,
+        "married_0_1": 19528,
+        "married_2plus": 39056,
+        "head_of_household": 39056
+      },
+      "estimated_deduction_annual_per_allowance": 1000,
+      "standard_deduction_annual": {
+        "single": 5900,
+        "married_0_1": 5900,
+        "married_2plus": 11800,
+        "head_of_household": 11800
+      },
+      "exemption_allowance_annual_per_allowance": 173.8,
+      "rate_tables_annual": {
+        "single": [
+          {
+            "over": 0,
+            "not_over": 11456,
+            "rate": 0.011,
+            "plus": 0
+          },
+          {
+            "over": 11456,
+            "not_over": 27157,
+            "rate": 0.022,
+            "plus": 126.02
+          },
+          {
+            "over": 27157,
+            "not_over": 42861,
+            "rate": 0.044,
+            "plus": 471.44
+          },
+          {
+            "over": 42861,
+            "not_over": 59498,
+            "rate": 0.066,
+            "plus": 1162.42
+          },
+          {
+            "over": 59498,
+            "not_over": 75197,
+            "rate": 0.088,
+            "plus": 2260.46
+          },
+          {
+            "over": 75197,
+            "not_over": 384109,
+            "rate": 0.1023,
+            "plus": 3641.97
+          },
+          {
+            "over": 384109,
+            "not_over": 460927,
+            "rate": 0.1133,
+            "plus": 35243.67
+          },
+          {
+            "over": 460927,
+            "not_over": 768213,
+            "rate": 0.1243,
+            "plus": 43947.15
+          },
+          {
+            "over": 768213,
+            "not_over": 1000000,
+            "rate": 0.1353,
+            "plus": 82142.8
+          },
+          {
+            "over": 1000000,
+            "not_over": null,
+            "rate": 0.1463,
+            "plus": 113503.58
+          }
+        ],
+        "married": [
+          {
+            "over": 0,
+            "not_over": 22912,
+            "rate": 0.011,
+            "plus": 0
+          },
+          {
+            "over": 22912,
+            "not_over": 54314,
+            "rate": 0.022,
+            "plus": 252.03
+          },
+          {
+            "over": 54314,
+            "not_over": 85722,
+            "rate": 0.044,
+            "plus": 942.87
+          },
+          {
+            "over": 85722,
+            "not_over": 118996,
+            "rate": 0.066,
+            "plus": 2324.82
+          },
+          {
+            "over": 118996,
+            "not_over": 150394,
+            "rate": 0.088,
+            "plus": 4520.9
+          },
+          {
+            "over": 150394,
+            "not_over": 768218,
+            "rate": 0.1023,
+            "plus": 7283.92
+          },
+          {
+            "over": 768218,
+            "not_over": 921854,
+            "rate": 0.1133,
+            "plus": 70487.32
+          },
+          {
+            "over": 921854,
+            "not_over": 1000000,
+            "rate": 0.1243,
+            "plus": 87894.28
+          },
+          {
+            "over": 1000000,
+            "not_over": 1536426,
+            "rate": 0.1353,
+            "plus": 97607.83
+          },
+          {
+            "over": 1536426,
+            "not_over": null,
+            "rate": 0.1463,
+            "plus": 170186.27
+          }
+        ],
+        "head_of_household": [
+          {
+            "over": 0,
+            "not_over": 22927,
+            "rate": 0.011,
+            "plus": 0
+          },
+          {
+            "over": 22927,
+            "not_over": 54316,
+            "rate": 0.022,
+            "plus": 252.2
+          },
+          {
+            "over": 54316,
+            "not_over": 70018,
+            "rate": 0.044,
+            "plus": 942.76
+          },
+          {
+            "over": 70018,
+            "not_over": 86654,
+            "rate": 0.066,
+            "plus": 1633.65
+          },
+          {
+            "over": 86654,
+            "not_over": 102356,
+            "rate": 0.088,
+            "plus": 2731.63
+          },
+          {
+            "over": 102356,
+            "not_over": 522385,
+            "rate": 0.1023,
+            "plus": 4113.41
+          },
+          {
+            "over": 522385,
+            "not_over": 626864,
+            "rate": 0.1133,
+            "plus": 47082.38
+          },
+          {
+            "over": 626864,
+            "not_over": 1000000,
+            "rate": 0.1243,
+            "plus": 58919.85
+          },
+          {
+            "over": 1000000,
+            "not_over": 1034000,
+            "rate": 0.1353,
+            "plus": 105300.65
+          },
+          {
+            "over": 1034000,
+            "not_over": null,
+            "rate": 0.1463,
+            "plus": 109900.85
+          }
+        ]
+      }
+    }
+  },
+  "federal_withholding": {
+    "method": "percentage, Worksheet 1A",
+    "bracket_semantics": "a row applies when the adjusted annual wage is at least `over` and less than `not_over`",
+    "standard_deduction": {
+      "single": {
+        "normal": 8600
+      },
+      "married_filing_jointly": {
+        "normal": 12900
+      },
+      "head_of_household": {
+        "normal": 8600
+      }
+    },
+    "standard_deduction_note": "Worksheet 1A line 1g when the W-4 Step 2 box is not checked: $12,900 married filing jointly, $8,600 otherwise. Zero when the box is checked (use brackets_step2).",
+    "brackets": {
+      "single": [
+        {
+          "over": 0,
+          "not_over": 8000,
+          "base_tax": 0,
+          "rate": 0.0,
+          "on_amount_over": 0
+        },
+        {
+          "over": 8000,
+          "not_over": 20800,
+          "base_tax": 0,
+          "rate": 0.1,
+          "on_amount_over": 8000
+        },
+        {
+          "over": 20800,
+          "not_over": 60025,
+          "base_tax": 1280,
+          "rate": 0.12,
+          "on_amount_over": 20800
+        },
+        {
+          "over": 60025,
+          "not_over": 117125,
+          "base_tax": 5987,
+          "rate": 0.22,
+          "on_amount_over": 60025
+        },
+        {
+          "over": 117125,
+          "not_over": 216325,
+          "base_tax": 18549,
+          "rate": 0.24,
+          "on_amount_over": 117125
+        },
+        {
+          "over": 216325,
+          "not_over": 272550,
+          "base_tax": 42357,
+          "rate": 0.32,
+          "on_amount_over": 216325
+        },
+        {
+          "over": 272550,
+          "not_over": 669375,
+          "base_tax": 60349,
+          "rate": 0.35,
+          "on_amount_over": 272550
+        },
+        {
+          "over": 669375,
+          "not_over": null,
+          "base_tax": 199237.75,
+          "rate": 0.37,
+          "on_amount_over": 669375
+        }
+      ],
+      "married_filing_jointly": [
+        {
+          "over": 0,
+          "not_over": 20300,
+          "base_tax": 0,
+          "rate": 0.0,
+          "on_amount_over": 0
+        },
+        {
+          "over": 20300,
+          "not_over": 45900,
+          "base_tax": 0,
+          "rate": 0.1,
+          "on_amount_over": 20300
+        },
+        {
+          "over": 45900,
+          "not_over": 124350,
+          "base_tax": 2560,
+          "rate": 0.12,
+          "on_amount_over": 45900
+        },
+        {
+          "over": 124350,
+          "not_over": 238550,
+          "base_tax": 11974,
+          "rate": 0.22,
+          "on_amount_over": 124350
+        },
+        {
+          "over": 238550,
+          "not_over": 436950,
+          "base_tax": 37098,
+          "rate": 0.24,
+          "on_amount_over": 238550
+        },
+        {
+          "over": 436950,
+          "not_over": 549400,
+          "base_tax": 84714,
+          "rate": 0.32,
+          "on_amount_over": 436950
+        },
+        {
+          "over": 549400,
+          "not_over": 813950,
+          "base_tax": 120698,
+          "rate": 0.35,
+          "on_amount_over": 549400
+        },
+        {
+          "over": 813950,
+          "not_over": null,
+          "base_tax": 213290.5,
+          "rate": 0.37,
+          "on_amount_over": 813950
+        }
+      ],
+      "head_of_household": [
+        {
+          "over": 0,
+          "not_over": 16325,
+          "base_tax": 0,
+          "rate": 0.0,
+          "on_amount_over": 0
+        },
+        {
+          "over": 16325,
+          "not_over": 34575,
+          "base_tax": 0,
+          "rate": 0.1,
+          "on_amount_over": 16325
+        },
+        {
+          "over": 34575,
+          "not_over": 85975,
+          "base_tax": 1825,
+          "rate": 0.12,
+          "on_amount_over": 34575
+        },
+        {
+          "over": 85975,
+          "not_over": 125425,
+          "base_tax": 7993,
+          "rate": 0.22,
+          "on_amount_over": 85975
+        },
+        {
+          "over": 125425,
+          "not_over": 224625,
+          "base_tax": 16672,
+          "rate": 0.24,
+          "on_amount_over": 125425
+        },
+        {
+          "over": 224625,
+          "not_over": 280875,
+          "base_tax": 40480,
+          "rate": 0.32,
+          "on_amount_over": 224625
+        },
+        {
+          "over": 280875,
+          "not_over": 677675,
+          "base_tax": 58480,
+          "rate": 0.35,
+          "on_amount_over": 280875
+        },
+        {
+          "over": 677675,
+          "not_over": null,
+          "base_tax": 197360,
+          "rate": 0.37,
+          "on_amount_over": 677675
+        }
+      ]
+    },
+    "brackets_step2": {
+      "single": [
+        {
+          "over": 0,
+          "not_over": 8300,
+          "base_tax": 0,
+          "rate": 0.0,
+          "on_amount_over": 0
+        },
+        {
+          "over": 8300,
+          "not_over": 14700,
+          "base_tax": 0,
+          "rate": 0.1,
+          "on_amount_over": 8300
+        },
+        {
+          "over": 14700,
+          "not_over": 34313,
+          "base_tax": 640,
+          "rate": 0.12,
+          "on_amount_over": 14700
+        },
+        {
+          "over": 34313,
+          "not_over": 62863,
+          "base_tax": 2993.5,
+          "rate": 0.22,
+          "on_amount_over": 34313
+        },
+        {
+          "over": 62863,
+          "not_over": 112463,
+          "base_tax": 9274.5,
+          "rate": 0.24,
+          "on_amount_over": 62863
+        },
+        {
+          "over": 112463,
+          "not_over": 140575,
+          "base_tax": 21178.5,
+          "rate": 0.32,
+          "on_amount_over": 112463
+        },
+        {
+          "over": 140575,
+          "not_over": 338988,
+          "base_tax": 30174.5,
+          "rate": 0.35,
+          "on_amount_over": 140575
+        },
+        {
+          "over": 338988,
+          "not_over": null,
+          "base_tax": 99618.88,
+          "rate": 0.37,
+          "on_amount_over": 338988
+        }
+      ],
+      "married_filing_jointly": [
+        {
+          "over": 0,
+          "not_over": 16600,
+          "base_tax": 0,
+          "rate": 0.0,
+          "on_amount_over": 0
+        },
+        {
+          "over": 16600,
+          "not_over": 29400,
+          "base_tax": 0,
+          "rate": 0.1,
+          "on_amount_over": 16600
+        },
+        {
+          "over": 29400,
+          "not_over": 68625,
+          "base_tax": 1280,
+          "rate": 0.12,
+          "on_amount_over": 29400
+        },
+        {
+          "over": 68625,
+          "not_over": 125725,
+          "base_tax": 5987,
+          "rate": 0.22,
+          "on_amount_over": 68625
+        },
+        {
+          "over": 125725,
+          "not_over": 224925,
+          "base_tax": 18549,
+          "rate": 0.24,
+          "on_amount_over": 125725
+        },
+        {
+          "over": 224925,
+          "not_over": 281150,
+          "base_tax": 42357,
+          "rate": 0.32,
+          "on_amount_over": 224925
+        },
+        {
+          "over": 281150,
+          "not_over": 413425,
+          "base_tax": 60349,
+          "rate": 0.35,
+          "on_amount_over": 281150
+        },
+        {
+          "over": 413425,
+          "not_over": null,
+          "base_tax": 106645.25,
+          "rate": 0.37,
+          "on_amount_over": 413425
+        }
+      ],
+      "head_of_household": [
+        {
+          "over": 0,
+          "not_over": 12463,
+          "base_tax": 0,
+          "rate": 0.0,
+          "on_amount_over": 0
+        },
+        {
+          "over": 12463,
+          "not_over": 21588,
+          "base_tax": 0,
+          "rate": 0.1,
+          "on_amount_over": 12463
+        },
+        {
+          "over": 21588,
+          "not_over": 47288,
+          "base_tax": 912.5,
+          "rate": 0.12,
+          "on_amount_over": 21588
+        },
+        {
+          "over": 47288,
+          "not_over": 67013,
+          "base_tax": 3996.5,
+          "rate": 0.22,
+          "on_amount_over": 47288
+        },
+        {
+          "over": 67013,
+          "not_over": 116613,
+          "base_tax": 8336,
+          "rate": 0.24,
+          "on_amount_over": 67013
+        },
+        {
+          "over": 116613,
+          "not_over": 144738,
+          "base_tax": 20240,
+          "rate": 0.32,
+          "on_amount_over": 116613
+        },
+        {
+          "over": 144738,
+          "not_over": 343138,
+          "base_tax": 29240,
+          "rate": 0.35,
+          "on_amount_over": 144738
+        },
+        {
+          "over": 343138,
+          "not_over": null,
+          "base_tax": 98680,
+          "rate": 0.37,
+          "on_amount_over": 343138
+        }
+      ]
+    }
+  },
+  "deposit_schedule": {
+    "lookback_period_for_2027": "2025-07-01 to 2026-06-30",
+    "lookback_threshold": 50000,
+    "monthly_rule": "15th of the following month",
+    "next_day_threshold": 100000
+  }
+}

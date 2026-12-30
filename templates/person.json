@@ -1,0 +1,30 @@
+{
+  "_about": "Template. Copy to <book>/people/<id>.json; the file name is the person's id. Give annual_gross or gross_monthly. A pay change is a new entry in comp_changes ({\"effective\": \"YYYY-MM-DD\", \"gross_monthly\": 0, \"source\": \"\"}), not an edit. state_withholding is for California (Form DE 4); leave it out for Texas.",
+  "employer": "EMPLOYER_KEY",
+  "name": "",
+  "title": "",
+  "flsa_exempt": true,
+  "ssn_secret_key": "",
+  "address": "",
+  "state": "TX",
+  "start_date": "",
+  "end_date": null,
+  "annual_gross": 0,
+  "comp_changes": [],
+  "w4": {
+    "form_year": 2026,
+    "filing_status": "single",
+    "step2_multiple_jobs": false,
+    "step3_credits": 0,
+    "step4a_other_income": 0,
+    "step4b_deductions": 0,
+    "step4c_extra_withholding": 0
+  },
+  "state_withholding": {
+    "form": "DE 4",
+    "filing_status": "single",
+    "allowances": 0,
+    "additional_allowances": 0,
+    "extra_withholding": 0
+  }
+}

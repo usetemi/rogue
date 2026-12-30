@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rogue/instruction.schema.json",
+  "title": "Instruction",
+  "description": "One concrete attempt to satisfy one obligation. Written by the core, carried out by an adapter or by a person in guide mode. See docs/03_instructions.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "key", "kind", "employer", "party", "form", "period", "due", "derived_from", "adapter", "mode", "status", "history"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Creation date plus a short hash of the key, e.g. 2027-02-09-3f9a1c. Stable for the life of the instruction.",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}-[0-9a-f]{6}$"
+    },
+    "key": {
+      "type": "string",
+      "description": "Obligation key: <employer>/<party>/<form>/<period>/<kind>[/<person>]. At most one live instruction per key.",
+      "pattern": "^[a-z0-9_]+(/[A-Za-z0-9_.-]+){4,5}$"
+    },
+    "kind": {"enum": ["deposit", "return", "return_and_payment", "netpay", "notice"]},
+    "employer": {"type": "string"},
+    "party": {
+      "type": "string",
+      "description": "Who is on the other side: irs, ssa, ca_edd, tx_twc, bank, people."
+    },
+    "form": {"type": "string", "description": "The form or payment type as the party names it: 941, 940, w2, de88, de9, de9c, c3, netpay."},
+    "period": {"type": "string", "description": "2027-01, 2027-Q1, 2027, or a pay date."},
+    "due": {"type": "string", "format": "date", "description": "Already moved off weekends and bank holidays."},
+    "act_by": {"type": "string", "format": "date", "description": "Latest date to start so that the payment settles by the due date."},
+    "amount": {
+      "type": "string",
+      "description": "Decimal with two places, as a string. Omitted for a return with no payment.",
+      "pattern": "^[0-9]+\\.[0-9]{2}$"
+    },
+    "pay_from": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "last4"],
+      "properties": {
+        "label": {"type": "string"},
+        "last4": {"type": "string", "pattern": "^[0-9]{4}$"}
+      },
+      "description": "Never a full account or routing number."
+    },
+    "breakdown": {
+      "type": "array",
+      "description": "The parts that add up to amount, for the 'why' line of a packet.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "amount"],
+        "properties": {
+          "label": {"type": "string"},
+          "amount": {"type": "string", "pattern": "^-?[0-9]+\\.[0-9]{2}$"}
+        }
+      }
+    },
+    "payload": {
+      "type": "object",
+      "description": "What the far side needs. Exactly one of the three.",
+      "additionalProperties": false,
+      "properties": {
+        "lines": {"type": "object", "description": "Form line number to value.", "additionalProperties": {"type": "string"}},
+        "file": {"type": "string", "description": "Path, inside the book, of a generated upload file."},
+        "rows": {"type": "array", "description": "Per-employee wage rows for a wage report.", "items": {"type": "object"}}
+      }
+    },
+    "derived_from": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["runs", "code_version", "tables_year"],
+      "properties": {
+        "runs": {"type": "array", "items": {"type": "string"}, "description": "Paths of the committed run files."},
+        "code_version": {"type": "string"},
+        "tables_year": {"type": "integer"}
+      }
+    },
+    "adapter": {"type": "string"},
+    "mode": {"enum": ["guide", "scheduled", "submit"]},
+    "scheduled_for": {"type": "string", "format": "date"},
+    "status": {"enum": ["prepared", "approved", "submitted", "confirmed", "reconciled", "failed", "unknown", "void", "superseded"]},
+    "content_hash": {
+      "type": "string",
+      "description": "SHA-256 of key, amount, pay_from, due, scheduled_for and payload. Approval is valid only while this is unchanged."
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["by", "at", "via", "content_hash"],
+      "properties": {
+        "by": {"type": "string"},
+        "at": {"type": "string", "format": "date-time"},
+        "via": {"enum": ["claude_prompt", "slack_button", "command_line"]},
+        "ref": {"type": "string", "description": "Message link or session id."},
+        "content_hash": {"type": "string"}
+      }
+    },
+    "attempts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["at", "mode", "outcome"],
+        "properties": {
+          "at": {"type": "string", "format": "date-time"},
+          "mode": {"enum": ["guide", "scheduled", "submit"]},
+          "outcome": {"enum": ["submitted", "confirmed", "failed", "unknown"]},
+          "confirmation": {"type": "string"},
+          "evidence": {"type": "array", "items": {"type": "string"}},
+          "raw": {"type": "string", "description": "Path of the saved request and response, secrets stripped."},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "history": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["at", "status", "actor"],
+        "properties": {
+          "at": {"type": "string", "format": "date-time"},
+          "status": {"type": "string"},
+          "actor": {"type": "string", "description": "core, tick, an adapter name, or a person."},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "supersedes": {"type": "string", "description": "Instruction id this one amends."}
+  }
+}

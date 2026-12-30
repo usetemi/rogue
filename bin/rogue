@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Runs the payroll core (Python, standard library only).
+#   bin/rogue preview --employer KEY --pay-date 2027-01-15
+#   bin/rogue update-tables --year 2028
+# Settings (ROGUE_BOOK and friends) may be kept in local/env, which is never committed.
+set -euo pipefail
+
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+if [ -f "$here/local/env" ]; then
+  set -a
+  # shellcheck disable=SC1091
+  . "$here/local/env"
+  set +a
+fi
+if [ "${1:-}" = "update-tables" ]; then
+  shift
+  exec python3 "$here/core/update_tables.py" "$@"
+fi
+exec python3 "$here/core/payroll.py" "$@"
